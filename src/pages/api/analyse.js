@@ -162,8 +162,9 @@ async function pickFixtures(upcoming) {
   ).join('\n');
   try {
     const data = await anthropic({
-      model: 'claude-sonnet-4-5',
-      max_tokens: 1500,
+      model: 'claude-sonnet-5-5',
+      max_tokens: 2000,
+      thinking: { type: 'between_tools' },
       system: 'You are a football analyst. From the numbered fixture list, choose the 60 fixtures most likely to be highest quality and highest scoring, judged on club stature, league standard, and likely goals. Judge every country and league on equal terms — do NOT favour any region. Return ONLY a JSON array of the chosen line numbers, e.g. [3,17,25]. No text, no markdown.',
       messages: [{ role: 'user', content: `Fixtures today:\n${lines}\n\nReturn only the JSON array of 60 line numbers.` }]
     });
